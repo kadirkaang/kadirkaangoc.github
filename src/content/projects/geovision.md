@@ -11,8 +11,8 @@ backend servisleri ve uygulamanın çalıştığı Kubernetes ortamları da
 sorumluluklarıma eklendi.
 
 Ürün, yaklaşık 140 depoluk bir mikroservis ekosistemi ve bu servislerin
-çalıştığı Kubernetes ortamlarından oluşuyor. Ben bu ekosistemin bir kısmında
-geliştirme, dağıtım ve izleme tarafında çalışıyorum.
+çalıştığı Kubernetes ortamlarından oluşuyor. Sorumlu olduğum servisleri
+geliştiriyor, yayına alıyor ve performanslarını izliyorum.
 
 ## Sahada görev takibi
 
@@ -32,7 +32,7 @@ Sanal sunucularda çalışan servisleri Kubernetes’e taşıdım. Go ve Maven p
 için testleri ve güvenlik taramalarını çalıştıran ortak GitLab CI şablonları
 hazırladım.
 
-Dağıtım ortamlarını da düzene soktum. Artık her depoda aynı dal eşlemesi
+Dağıtım süreçlerini standartlaştırdım. Artık her depoda aynı dal eşlemesi
 kullanılıyor: test, ön üretim ve üretim. Standarttan sapan depoları bulmak için
 küçük bir denetim yazdım; değişikliklerin iş kaydıyla eşleşmesi için de
 birleştirme isteklerinde iş numarası zorunlu hale geldi. Bunların yanında GitLab
