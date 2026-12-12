@@ -30,8 +30,8 @@ yaklaşık 140 repoluk bir mikroservis ekosistemi var. Kaynak kodu GitLab
 
 - Rota planlama, görev planlama, nokta/müşteri yönetimi, kimlik ve API gateway
   mikroservislerinde geliştirme.
-- Üretim performans teşhisi: eksik index nedeniyle 20–25 saniye süren sorguların
-  milisaniye seviyesine inmesi, bağlantı havuzu tükenmesinde kök neden analizi.
+- Üretim ortamında veritabanı erişimi ve sorgu performansı üzerine iyileştirmeler;
+  veri modeli ve bağlantı yönetiminin sağlamlaştırılması.
 
 ## Platform / DevOps
 
@@ -46,12 +46,12 @@ yaklaşık 140 repoluk bir mikroservis ekosistemi var. Kaynak kodu GitLab
 - Go ve Maven için ortak CI şablonları (lint, test + coverage, bağımlılık ve
   secret taraması, imaj taraması, statik analiz) ve yaklaşık 49 repoda çalışan
   otomatik kod incelemesi.
-- **Java → Go taşıma programı:** 8+ Spring Boot servisi Go'ya taşındı. Her servis,
-  Java sürümüyle yan yana çalışan otomatik parity testlerinden fark sıfır olmadan
-  yayına alınmadı. Servis başına bellek yaklaşık 400–550 MiB'den 5–50 MiB'e indi;
-  toplamda yaklaşık 6 GiB kaynak boşaldı.
-- Kubernetes kümesinde yaklaşık 76 iş yükünün kaynak istek/limit ayarlarının
-  düzenlenmesi ve bellek yetersizliği sonrası limitlerin düzeltilmesi.
+- **Java → Go taşıma programı:** bir grup Spring Boot servisini Go'ya taşıdım.
+  Her servis, Java sürümüyle yan yana çalışan otomatik parity testlerinden fark
+  sıfır olmadan yayına alınmadı; servis başına bellek kullanımı belirgin biçimde
+  azaldı.
+- Kubernetes kümesinde iş yüklerinin kaynak istek ve limitlerinin optimize
+  edilmesi.
 - Gözlemlenebilirlik: merkezi log toplama, metrik panoları, dağıtık izleme ve
   yük dengeleyici sağlık kontrollerinin standardize edilmesi.
 - Güvenlik sertleştirmesi: servislerin erişim yüzeyinin daraltılması, veritabanı
