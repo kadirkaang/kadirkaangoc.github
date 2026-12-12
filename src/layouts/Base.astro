@@ -22,7 +22,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0a0e12" />
-    <meta name="generator" content={Astro.generator} />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -51,7 +50,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <footer class="site">
       <div class="wrap">
         <span>© {new Date().getFullYear()} Kadir Kaan Göç</span>
-        <span>Astro ile üretildi · GitHub Pages</span>
+        <span>
+          <a href="https://github.com/kadirkaang" target="_blank" rel="noreferrer">GitHub</a>
+          ·
+          <a href="mailto:kadirkaang52@gmail.com">E-posta</a>
+        </span>
       </div>
     </footer>
   </body>
