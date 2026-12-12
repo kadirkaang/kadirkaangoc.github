@@ -1,7 +1,12 @@
 import { defineConfig } from 'astro/config';
 
-// Tailscale üzerinden önizleme yapılırken Vite'ın Host başlığı kontrolünü geçmesi için
-const ALLOWED_HOSTS = ['kadirs-mac-mini.tail3c3032.ts.net', '.ts.net'];
+// Tailscale üzerinden önizleme + Glance container'ından sağlık kontrolü için
+const ALLOWED_HOSTS = [
+  'kadirs-mac-mini.tail3c3032.ts.net',
+  '.ts.net',
+  'host.docker.internal',
+  'localhost',
+];
 
 export default defineConfig({
   site: 'https://kadirkaangoc.com',
