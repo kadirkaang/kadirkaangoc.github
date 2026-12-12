@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Kadir Kaan Göç — yazılım ve altyapı projeleri.' } =
+  Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0a0e12" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/">kadirkaangoc.com</a>
+        <nav>
+          <a href="/#projeler">Çalışmalar</a>
+          <a href="/#hakkinda">Hakkımda</a>
+          <a href="https://github.com/kadirkaang" target="_blank" rel="noreferrer"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} Kadir Kaan Göç</span>
+        <span>
+          <a href="https://github.com/kadirkaang" target="_blank" rel="noreferrer">GitHub</a>
+          ·
+          <a href="mailto:me@kadirkaangoc.com">E-posta</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

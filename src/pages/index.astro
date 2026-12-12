@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order || (b.data.year ?? 0) - (a.data.year ?? 0),
+);
+---
+
+<Base title="Kadir Kaan Göç — Yazılım & Altyapı">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Full Stack Developer · DevOps</span>
+      <h1>Kadir Kaan Göç</h1>
+      <p class="lead">
+        GeoVision Group’ta saha satış ekipleri için mobil uygulama ve backend
+        servisleri geliştiriyorum. Servisleri Kubernetes’te yayına alıyor
+        ve performanslarını izliyorum.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#projeler">Çalışmalarım</a>
+        <a class="btn" href="https://github.com/kadirkaang" target="_blank" rel="noreferrer"
+          >GitHub</a
+        >
+        <a class="btn" href="mailto:me@kadirkaangoc.com">E-posta</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projeler">
+    <div class="wrap">
+      <h2>Deneyim ve projeler</h2>
+      <div class="grid">
+        {
+          projects.map((project) => (
+            <article class="card">
+              <h3>
+                <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+              </h3>
+              <p>{project.data.description}</p>
+              <div class="tags">
+                {project.data.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="hakkinda">
+    <div class="wrap">
+      <h2>Hakkımda</h2>
+      <div class="about-grid">
+        <div>
+          <p>
+            GeoVision’da mobil geliştirici olarak işe başladım. Önce saha
+            ekiplerinin telefonlarında kullandığı uygulama üzerinde çalıştım.
+            Zamanla uygulamanın bağlandığı servisleri ve bu servislerin
+            çalıştığı altyapıyı da üstlendim.
+          </p>
+          <p>
+            En çok, bir sorunun izini farklı sistemlerde sürmeyi seviyorum.
+            Bazen telefonda görünen bir hatanın kaynağını bulmak için
+            uygulamadan sunucuya kadar her adımı takip ediyorum.
+          </p>
+          <p>
+            İş dışında kendi sunucumla uğraşıyorum. Evdeki Mac mini’de
+            fotoğraflarımı arşivliyorum ve kişisel projelerimi geliştiriyorum.
+          </p>
+        </div>
+        <div>
+          <ul class="stack">
+            <li>C · Python · TypeScript · Go</li>
+            <li>Docker · Kubernetes · AWS</li>
+            <li>PostgreSQL · SQLite</li>
+            <li>Git · GitHub Actions · GitLab CI</li>
+            <li>React Native · Flutter</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
