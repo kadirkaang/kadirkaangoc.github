@@ -17,7 +17,7 @@ const { Content } = await render(project);
 <Base title={`${project.data.title} — Kadir Kaan Göç`} description={project.data.description}>
   <article class="project">
     <div class="wrap">
-      <a class="back" href="/#projeler">← projelere dön</a>
+      <a class="back" href="/#projeler">← Tüm çalışmalar</a>
 
       <h1>{project.data.title}</h1>
       <p>{project.data.description}</p>
@@ -31,22 +31,24 @@ const { Content } = await render(project);
         }
       </div>
 
-      <div class="actions" style="margin-top: 0; margin-bottom: 32px;">
-        {
-          project.data.repo && (
-            <a class="btn" href={project.data.repo} target="_blank" rel="noreferrer">
-              Kod
-            </a>
-          )
-        }
-        {
-          project.data.url && (
-            <a class="btn primary" href={project.data.url} target="_blank" rel="noreferrer">
-              Canlı
-            </a>
-          )
-        }
-      </div>
+      {(project.data.repo || project.data.url) && (
+        <div class="actions" style="margin-top: 0; margin-bottom: 32px;">
+          {
+            project.data.repo && (
+              <a class="btn" href={project.data.repo} target="_blank" rel="noreferrer">
+                Kod
+              </a>
+            )
+          }
+          {
+            project.data.url && (
+              <a class="btn primary" href={project.data.url} target="_blank" rel="noreferrer">
+                Canlı
+              </a>
+            )
+          }
+        </div>
+      )}
 
       <div class="prose">
         <Content />

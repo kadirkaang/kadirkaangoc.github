@@ -13,12 +13,12 @@ const projects = (await getCollection('projects')).sort(
       <span class="eyebrow">Full Stack Developer · DevOps</span>
       <h1>Kadir Kaan Göç</h1>
       <p class="lead">
-        Web uygulamaları geliştiriyorum ve onları çalıştıran altyapıyı da kendim
-        kuruyorum. Backend tarafında C, Python ve TypeScript ile çalışıyor;
-        Docker, Linux ve ağ tarafında kendi sunucumu işletiyorum.
+        GeoVision Group’ta saha satış ekipleri için mobil uygulama ve backend
+        servisleri geliştiriyorum. Servisleri Kubernetes’te yayına alıyor
+        ve performanslarını izliyorum.
       </p>
       <div class="actions">
-        <a class="btn primary" href="#projeler">Projelere bak</a>
+        <a class="btn primary" href="#projeler">Çalışmalarım</a>
         <a class="btn" href="https://github.com/kadirkaang" target="_blank" rel="noreferrer"
           >GitHub</a
         >
@@ -29,12 +29,7 @@ const projects = (await getCollection('projects')).sort(
 
   <section id="projeler">
     <div class="wrap">
-      <h2>Projeler</h2>
-      <p>
-        Kişisel projeler GitHub'da; iş kapsamındaki projeler GitLab üzerinde
-        tutuluyor.
-      </p>
-
+      <h2>Deneyim ve projeler</h2>
       <div class="grid">
         {
           projects.map((project) => (
@@ -57,29 +52,32 @@ const projects = (await getCollection('projects')).sort(
 
   <section id="hakkinda">
     <div class="wrap">
-      <h2>Hakkında</h2>
+      <h2>Hakkımda</h2>
       <div class="about-grid">
         <div>
           <p>
-            Hâlihazırda <strong>GeoVision Group</strong>'ta full stack geliştirici
-            ve DevOps olarak çalışıyorum. Yazdığım uygulamanın sunucuda nasıl
-            durduğunu, nasıl güncellendiğini ve nasıl ayakta kaldığını da takip
-            ediyorum. C, Python, JavaScript/TypeScript ve Go ile çalıştım; Docker,
-            Linux ve ağ tarafında kendi homelab'imi işletiyorum.
+            GeoVision’da mobil geliştirici olarak işe başladım. Önce saha
+            ekiplerinin telefonlarında kullandığı uygulama üzerinde çalıştım.
+            Zamanla uygulamanın bağlandığı servisleri ve bu servislerin
+            çalıştığı altyapıyı da üstlendim.
           </p>
           <p>
-            Şu sıralar kendi sunucumda fotoğraf arşivi, izleme ve geliştirme
-            ortamı servisleri çalıştırıyor; erişimi özel bir ağ üzerinden
-            tutuyorum.
+            En çok, bir sorunun izini farklı sistemlerde sürmeyi seviyorum.
+            Bazen telefonda görünen bir hatanın kaynağını bulmak için
+            uygulamadan sunucuya kadar her adımı takip ediyorum.
+          </p>
+          <p>
+            İş dışında kendi sunucumla uğraşıyorum. Evdeki Mac mini’de
+            fotoğraflarımı arşivliyorum ve kişisel projelerimi geliştiriyorum.
           </p>
         </div>
         <div>
           <ul class="stack">
             <li>C · Python · TypeScript · Go</li>
-            <li>Docker · Compose · Linux</li>
+            <li>Docker · Kubernetes · AWS</li>
             <li>PostgreSQL · SQLite</li>
             <li>Git · GitHub Actions · GitLab CI</li>
-            <li>Tailscale · self-hosting</li>
+            <li>React Native · Flutter</li>
           </ul>
         </div>
       </div>

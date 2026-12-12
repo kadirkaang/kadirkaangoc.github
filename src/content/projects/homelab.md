@@ -1,30 +1,24 @@
 ---
-title: Kişisel Homelab
-description: Mac mini üzerinde çalışan, yalnızca özel ağdan erişilen kişisel altyapı.
-tags: ['Docker', 'Tailscale', 'Self-hosting']
+title: Ev sunucum
+description: Fotoğraf arşivimi ve uzaktan geliştirme ortamımı barındırdığım Mac mini.
+tags: ['Docker Compose', 'Tailscale']
 year: 2026
 order: 1
-repo: https://github.com/kadirkaang/homelab
 ---
 
-Mac mini üzerinde kendi servislerimi barındırdığım bir homelab. Amaç: bulut
-aboneliklerine bağımlı olmadan fotoğraf arşivini, izlemeyi ve geliştirme ortamını
-tek bir yerde tutmak.
+## Fotoğraf arşivi
 
-## Neler var
+Fotoğraf ve videolarımı Immich ile düzenliyorum. Mevcut arşivimi salt okunur
+olarak bağladım. Böylece Immich dosyaları dizine ekleyebiliyor ama orijinalleri
+değiştiremiyor.
 
-- **Immich** — fotoğraf/video arşivi. Mevcut arşiv salt-okunur bağlı, yani
-  orijinal dosyalara ve EXIF bilgilerine hiç dokunulmuyor.
-- **Uptime Kuma** — servis sağlık kontrolleri.
-- **Glance** — tek ekranda durum ve bağlantılar.
-- **T3 Code** — uzaktan geliştirme ortamı.
+## Uzaktan erişim
 
-## Nasıl kuruldu
+Servisleri Docker Compose ile yönetiyorum. Evden uzaktayken Tailscale üzerinden
+özel ağıma bağlanıp T3 Code ile Mac mini’deki projelerim üzerinde çalışıyorum.
+Servislerin çalışıp çalışmadığını Uptime Kuma ile takip ediyorum.
 
-Servisler Docker Compose ile çalışıyor, hepsi `127.0.0.1` üzerinde dinliyor ve
-yalnızca **Tailscale Serve** ile özel ağa açılıyor. İnternete açık tek bir port
-yok; port yönlendirme veya tünel kullanılmıyor.
+## Yedekleme
 
-Yedekleme tarafında PostgreSQL dump'ı ve dosya arşivi ayrı bir fiziksel diske
-kopyalanıyor. Yedeğin gerçekten çalıştığını kanıtlamak için geri yükleme testi
-de yapılıyor.
+Dosyaları ve PostgreSQL yedeklerini ayrı bir fiziksel diskte saklıyorum.
+Yedekleri geri yükleyerek verilerin okunabildiğini kontrol ediyorum.

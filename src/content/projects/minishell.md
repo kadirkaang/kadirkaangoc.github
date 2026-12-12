@@ -1,25 +1,23 @@
 ---
-title: 42 — minishell
-description: Bash benzeri bir kabuk; parser, pipe, yönlendirme ve sinyal yönetimi.
-tags: ['C', 'Unix', 'Parsing']
+title: minishell
+description: 42’de C ile geliştirdiğim, Bash’in temel komutlarını ve yönlendirmelerini destekleyen bir Unix kabuğu.
+tags: ['C', 'Unix']
 year: 2023
 order: 2
-repo: https://github.com/kadirkaang/minishell_
 ---
 
-42 okulunun zorunlu projelerinden biri: kendi kabuğunu yazmak. Amaç, bir
-kabuğun içeride nasıl çalıştığını anlamak — sadece komut çalıştırmak değil.
+## Bir komut nasıl çalışıyor?
 
-## Kapsam
+Örneğin `cat liste.txt | sort > sonuc.txt` yazdığımda minishell önce komutları,
+argümanları ve yönlendirmeleri ayrıştırıyor. Ardından `cat` ve `sort` için ayrı
+süreçler başlatıyor. Bir boru (pipe) üzerinden `cat` çıktısını `sort` komutuna
+iletiyor ve sıralanmış satırları `sonuc.txt` dosyasına yazıyor.
 
-- Lexer/parser ile token ve AST üretimi
-- Pipe (`|`) ve yönlendirme (`>`, `>>`, `<`, heredoc)
-- Ortam değişkenleri ve `$?` genişletmesi
-- Built-in komutlar (`cd`, `export`, `unset`, `exit`, `echo`, `pwd`, `env`)
-- Sinyal yönetimi: `Ctrl-C`, `Ctrl-D`, `Ctrl-\`
+## Kabukta durum yönetimi
 
-## Öğrendiklerim
+`cd` ve `export` gibi komutların etkisi bir sonraki komutta da sürmeli.
+Bu yüzden bu komutlar tek başlarına çalıştırıldığında kabuğun kendi çalışma
+dizinini veya ortam değişkenlerini güncelliyor.
 
-Süreç yönetimi, dosya tanımlayıcıları ve `fork`/`exec` akışı hakkında en çok bu
-projede şey öğrendim. Özellikle sinyal davranışını doğru kurmak, parser yazmaktan
-daha ince bir işti.
+Projede özellikle sinyal yönetimiyle uğraştım. Örneğin `Ctrl+C` ile çalışan
+komutu durdurduğumda kabuğun açık kalması ve yeni bir komut beklemesi gerekiyor.
