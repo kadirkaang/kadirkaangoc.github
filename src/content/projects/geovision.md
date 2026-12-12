@@ -13,8 +13,8 @@ SaaS ürününde hem uygulama hem altyapı tarafında çalışıyorum.
 Ürün; rota planlama, saha görev ve ziyaret yönetimi, nokta/müşteri verisi ve
 dispatch modüllerinden oluşuyor. Ortamlar AWS EKS (prodüksiyon) ve şirket içi
 RKE2 Kubernetes (dev/test/preprod) üzerinde; yaklaşık 140 repoluk bir mikroservis
-ekosistemi var. Kaynak kodu **şirket içinde barındırılan GitLab** üzerinde;
-CI/CD Jenkins ve GitLab CI ile yürüyor.
+ekosistemi var. Kaynak kodu GitLab üzerinde; CI/CD Jenkins ve GitLab CI ile
+yürüyor.
 
 ## Mobil
 
@@ -39,8 +39,8 @@ CI/CD Jenkins ve GitLab CI ile yürüyor.
   servislerin EKS'e alınması ve yeni ortam açma runbook'u.
 - Branch ve ortam standardı: tüm CI repolarında `main → test → preprod → production`
   eşlemesi, branch koruması ve standarda uymayan işlerin denetlenmesi.
-- Şirket içinde barındırılan GitLab CE 14.10'dan 18.11'e yükseltme (PostgreSQL 17
-  dahil), ara sürümlerle ve veri kaybı olmadan.
+- GitLab CE 14.10'dan 18.11'e yükseltme (PostgreSQL 17 dahil), ara sürümlerle ve
+  veri kaybı olmadan.
 - Commit/MR'larda issue numarası zorunluluğu (sunucu tarafı pre-receive hook).
 - Go ve Maven için ortak CI şablonları (lint, test + coverage, govulncheck, gitleaks,
   Trivy, Sonar) ve yaklaşık 49 repoda çalışan AI kod incelemesi işi.
