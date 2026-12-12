@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order || (b.data.year ?? 0) - (a.data.year ?? 0),
+);
+---
+
+<Base title="Kadir Kaan Göç — Yazılım & Altyapı">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Yazılım · Altyapı · Otomasyon</span>
+      <h1>Kadir Kaan Göç</h1>
+      <p class="lead">
+        Backend geliştirme, Linux sistem yönetimi ve kişisel altyapı projeleriyle
+        uğraşıyorum. Kendi sunucumu yönetiyor, servisleri container'larla ayağa
+        kaldırıyor ve her şeyi mümkün olduğunca otomatikleştiriyorum.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#projeler">Projelere bak</a>
+        <a class="btn" href="https://github.com/kadirkaang" target="_blank" rel="noreferrer"
+          >GitHub</a
+        >
+        <a class="btn" href="mailto:kadirkaang52@gmail.com">E-posta</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projeler">
+    <div class="wrap">
+      <h2>Projeler</h2>
+      <p>Seçtiğim işler — daha fazlası GitHub'da.</p>
+
+      <div class="grid">
+        {
+          projects.map((project) => (
+            <article class="card">
+              <h3>
+                <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+              </h3>
+              <p>{project.data.description}</p>
+              <div class="tags">
+                {project.data.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="hakkinda">
+    <div class="wrap">
+      <h2>Hakkında</h2>
+      <div class="about-grid">
+        <div>
+          <p>
+            Yazılım geliştirmeyi ve sistemlerin nasıl çalıştığını anlamayı
+            seviyorum. C, Python, JavaScript/TypeScript ve Go ile çalıştım;
+            Docker, Linux ve ağ tarafında kendi homelab'imi işletiyorum.
+          </p>
+          <p>
+            Şu sıralar kendi sunucumda fotoğraf arşivi, izleme ve otomasyon
+            servisleri çalıştırıyor; erişimi özel bir ağ üzerinden tutuyorum.
+          </p>
+        </div>
+        <div>
+          <ul class="stack">
+            <li>C · Python · TypeScript · Go</li>
+            <li>Docker · Compose · Linux</li>
+            <li>PostgreSQL · SQLite</li>
+            <li>Git · GitHub Actions</li>
+            <li>Tailscale · self-hosting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
